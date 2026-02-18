@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Formulario</h1>
+        Introduce tu nombre completo:
+        <input type="text" id="nombre"><br><br>
+        Introduce tu edad:
+        <input type="text" id="edad"><br><br>
+        Introduce un email:
+        <input type="text" id="correo"><br><br>
+
+        <button onclick="enviarInfo()" id="BE">Mostrar Información</button>
+        <button onclick="borrarInfo()">Borrar Datos</button>
+
+        <h2>Información recibida:</h2>
+        <div id="resultado"></div>
+
+            <script>
+                function enviarInfo() {
+                    const resultado = document.getElementById("resultado");
+                    
+                    const nombre = document.getElementById("nombre").value.trim();
+                    const edad = document.getElementById("edad").value.trim();
+                    const correo = document.getElementById("correo").value.trim();
+                    
+                    resultado.innerHTML = "";
+
+                    if (nombre === "" || edad === "" || correo === "") {
+                        resultado.innerHTML = "<p style='color:red;'>Falta información: llena nombre, edad y email.</p>";
+                        return;
+                    }
+
+                    if (edad <= 0) {
+                        resultado.innerHTML = "<p style='color:red;'>La edad debe ser un número mayor que 0.</p>";
+                        return;
+                    }
+
+                    if (!correo.includes("@") || !correo.includes(".")) {
+                        resultado.innerHTML = "<p style='color:red;'>Email no válido.</p>";
+                        return;
+                    }
+
+                    resultado.innerHTML= `
+                    <p><strong>Nombre:</strong> ${nombre}</p>
+                    <p><strong>Edad:</strong> ${edad}</p>
+                    <p><strong>Correo:</strong> ${correo}</p>
+                    `;
+                }
+
+                function borrarInfo() {
+                    document.getElementById("nombre").value = "";
+                    document.getElementById("edad").value = "";
+                    document.getElementById("correo").value = "";
+                    document.getElementById("resultado").innerHTML = "";
+                }
+            </script>
+</body>
+</html>
